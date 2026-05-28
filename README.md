@@ -157,6 +157,29 @@ GET https://api.open-meteo.com/v1/forecast
 | 메인 카드 ↔ 썸네일 동기화 | `cardIndex` state를 App에서 관리하여 양방향 연동 |
 | API 호출 분리 | 컴포넌트 내부 fetch 제거, `src/api/weather.ts`로 일원화 |
 | TypeScript 빌드 | `tsc -b && vite build` 검증 완료 |
+| GitHub Pages 백지 화면 | 소스 직접 배포 + `base` 경로 미설정 → **Actions 빌드 배포 + `base: '/WeeklyWeather/'` 적용** |
+
+---
+
+## 배포 (GitHub Pages)
+
+**URL:** https://sebitna.github.io/WeeklyWeather/
+
+### 백지 화면이 나왔던 원인
+
+1. **빌드 없이 소스 배포** — GitHub Pages가 `index.html`의 `/src/main.tsx`를 그대로 로드하려 했으나, 브라우저는 TSX를 실행할 수 없고 파일도 404 발생
+2. **`base` 경로 미설정** — Vite 빌드 시 JS/CSS 경로가 `/assets/...`로 생성되어 `https://sebitna.github.io/assets/...`를 찾게 됨 (실제 경로는 `/WeeklyWeather/assets/...`)
+
+### 해결 방법
+
+- `vite.config.ts`에 `base: '/WeeklyWeather/'` (production 모드)
+- `.github/workflows/deploy.yml` — push 시 `npm run build` 후 `dist` 폴더를 GitHub Pages에 배포
+
+### GitHub 설정 (최초 1회)
+
+1. 리포지토리 → **Settings** → **Pages**
+2. **Build and deployment** → Source: **GitHub Actions** 선택
+3. `main` 브랜치 push 후 Actions 워크플로 완료 대기
 
 ---
 
