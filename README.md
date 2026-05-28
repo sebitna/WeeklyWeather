@@ -178,8 +178,11 @@ GET https://api.open-meteo.com/v1/forecast
 ### GitHub 설정 (최초 1회)
 
 1. 리포지토리 → **Settings** → **Pages**
-2. **Build and deployment** → Source: **GitHub Actions** 선택
-3. `main` 브랜치 push 후 Actions 워크플로 완료 대기
+2. **Build and deployment** → Source: **Deploy from a branch**
+3. Branch: **`gh-pages`** / **`/ (root)`** 선택 → Save
+4. Actions 워크플로 완료 후 **Ctrl + Shift + R** 로 강력 새로고침
+
+> ⚠️ Source가 **`main` / root** 이면 소스 `index.html`의 `/src/main.tsx`가 그대로 배포되어 **백지 화면 + Console 404** 가 발생합니다. 반드시 **`gh-pages`** 브랜치를 선택하세요.
 
 ---
 
